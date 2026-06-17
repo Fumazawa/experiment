@@ -2,60 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>音声再生ページ</title>
-
-<style>
-body{
-    font-family: sans-serif;
-    text-align: center;
-    margin-top: 100px;
-}
-
-audio{
-    width: 500px;
-}
-
-.filename{
-    margin-top:20px;
-    color:gray;
-}
-</style>
-
+<title>音声再生</title>
 </head>
+
 <body>
 
 <h2>音声サンプル</h2>
 
-<audio id="player" controls>
-    お使いのブラウザは audio タグに対応していません。
+<audio controls>
+    <source src="01piano_high_1.wav" type="audio/wav">
 </audio>
-
-<div class="filename" id="filename"></div>
-
-<script>
-
-const params = new URLSearchParams(window.location.search);
-
-const file = params.get("file");
-
-const player = document.getElementById("player");
-
-const filename = document.getElementById("filename");
-
-if(file){
-
-    player.src = "audio/" + file;
-
-    filename.textContent = file;
-
-}else{
-
-    document.body.innerHTML =
-        "<h2>音源が指定されていません</h2>";
-
-}
-
-</script>
 
 </body>
 </html>
